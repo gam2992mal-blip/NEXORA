@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA — نِكسورا | Download Android App</title>
+  <style>
+    :root { --bg:#0F172A; --card:#1E293B; --blue:#2563EB; --purple:#7C3AED; --gold:#FBBF24; --text:#F8FAFC; --muted:#94A3B8; --border:#334155; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Cairo, sans-serif; background: radial-gradient(circle at top, #1E1B4B, var(--bg) 55%); color:var(--text); line-height:1.65; }
+    .container { max-width:920px; margin:0 auto; padding:28px 20px 64px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:44px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:22px; letter-spacing:1px; }
+    .logo { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,var(--blue),var(--purple)); display:grid; place-items:center; font-size:22px; color:#fff; box-shadow:0 8px 24px rgba(37,99,235,.4); }
+    button.lang { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; cursor:pointer; font-weight:600; }
+    .hero { text-align:center; padding:20px 0 40px; }
+    h1 { font-size:clamp(32px,6vw,54px); background:linear-gradient(90deg,#60A5FA,#C084FC); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:12px; }
+    .slogan { font-size:19px; color:#CBD5E1; margin-bottom:24px; }
+    .notice { background:rgba(37,99,235,.14); border:1px solid rgba(59,130,246,.45); border-radius:16px; padding:18px; margin:24px auto; max-width:680px; text-align:start; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:32px 0; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    .card h3 { color:#93C5FD; margin-bottom:8px; }
+    pre { background:#090F1D; border:1px solid var(--border); border-radius:12px; padding:14px; overflow:auto; direction:ltr; text-align:left; font-size:13px; color:#E2E8F0; }
+    footer { margin-top:52px; padding-top:24px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:14px; }
+    .gold { color:var(--gold); font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><div class="logo">N</div><span>NEXORA</span></div>
+      <button class="lang" onclick="toggleLang()">English</button>
+    </header>
+
+    <section class="hero">
+      <h1 id="title">نِكسورا — NEXORA</h1>
+      <p class="slogan" id="slogan">تواصل، شارك، اكتشف.</p>
+      <p id="desc">منصة تواصل اجتماعي ومراسلة فورية أصلية لنظام أندرويد (com.nexora.social) — الإصدار 1.0.0</p>
+
+      <div class="notice">
+        <strong id="apkTitle">حالة ملف APK الرسمي</strong>
+        <p id="apkBody">لا يوجد ملف APK موقّع مرفوع بعد. حفاظاً على الشفافية لا نضع روابط تحميل وهمية. بعد بناء النسخة الموقّعة عبر Android Studio أو Gradle، أضف رابط التحميل الرسمي HTTPS هنا ومن لوحة المالك داخل التطبيق.</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 id="f1t">تواصل ومراسلة فورية</h3>
+        <p id="f1b">محادثات خاصة ومجموعات معزولة عبر Firebase Firestore مع الردود والتفاعلات والتثبيت والرسائل المؤقتة.</p>
+      </div>
+      <div class="card">
+        <h3 id="f2t">محتوى عام ومفتوح</h3>
+        <p id="f2b">منشورات عامة، قصص لمدة 24 ساعة، فيديوهات قصيرة، وقنوات مجتمعية مع دعم كامل للعربية RTL والإنجليزية LTR.</p>
+      </div>
+      <div class="card">
+        <h3 id="f3t">لوحة المالك</h3>
+        <p id="f3b">إدارة المستخدمين، التوثيق، البلاغات، الإعلانات الرسمية، إصدارات APK، وإعدادات الهوية.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 id="buildTitle">تعليمات بناء APK من المصدر</h3>
+      <pre>./gradlew :app:assembleRelease
+# Output: app/build/outputs/apk/release/app-release.apk</pre>
+      <p style="margin-top:10px;color:#94A3B8;font-size:13px" id="extNote">الخدمات الخارجية المطلوبة للتوسّع: WhatsApp Business API (OTP)، خادم WebRTC STUN/TURN للمكالمات المباشرة، وFirebase Storage/FCM للوسائط والإشعارات الخلفية.</p>
+    </section>
+
+    <footer>
+      <div class="gold" id="founder">تأسيس وتطوير: جنتل (GENTLE) • المؤسس: جمال موسى (Gamal Moussa)</div>
+      <div style="margin-top:6px">© 2026 NEXORA by GENTLE. All Rights Reserved.</div>
+    </footer>
+  </div>
+  <script>
+    let ar = true;
+    function toggleLang() {
+      ar = !ar;
+      document.documentElement.lang = ar ? 'ar' : 'en';
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      document.querySelector('button.lang').textContent = ar ? 'English' : 'العربية';
+      document.getElementById('title').textContent = ar ? 'نِكسورا — NEXORA' : 'NEXORA — نِكسورا';
+      document.getElementById('slogan').textContent = ar ? 'تواصل، شارك، اكتشف.' : 'Connect. Share. Discover.';
+      document.getElementById('desc').textContent = ar
+        ? 'منصة تواصل اجتماعي ومراسلة فورية أصلية لنظام أندرويد (com.nexora.social) — الإصدار 1.0.0'
+        : 'Native Android social networking & instant messaging app (com.nexora.social) — v1.0.0';
+      document.getElementById('apkTitle').textContent = ar ? 'حالة ملف APK الرسمي' : 'Official APK Status';
+      document.getElementById('apkBody').textContent = ar
+        ? 'لا يوجد ملف APK موقّع مرفوع بعد. حفاظاً على الشفافية لا نضع روابط تحميل وهمية. بعد بناء النسخة الموقّعة عبر Android Studio أو Gradle، أضف رابط التحميل الرسمي HTTPS هنا ومن لوحة المالك داخل التطبيق.'
+        : 'No signed APK has been uploaded yet. No fake download links are shown. Build the signed release via Android Studio or Gradle and publish its HTTPS link from the Owner Dashboard.';
+      document.getElementById('founder').textContent = ar
+        ? 'تأسيس وتطوير: جنتل (GENTLE) • المؤسس: جمال موسى (Gamal Moussa)'
+        : 'Founded & Developed by GENTLE • Founder: Gamal Moussa (جمال موسى)';
+    }
+  </script>
+</body>
+</html>

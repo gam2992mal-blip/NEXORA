@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA",
+  "description": "Social networking and real-time messaging platform by GENTLE — Connect. Share. Discover.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

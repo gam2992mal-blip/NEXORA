@@ -1,0 +1,374 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized administrator record assigned by owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Admin UID" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN", "MODERATOR"] },
+        "assignedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "role", "assignedBy", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly visible profile without PII (email/phone excluded).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "founderBadge": { "type": "boolean" },
+        "accountType": { "type": "string", "enum": ["FREE", "CREATOR", "BUSINESS", "PREMIUM"] },
+        "privateAccount": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "username", "verified", "founderBadge", "accountType", "privateAccount", "suspended", "followersCount", "followingCount", "postsCount", "createdAt", "updatedAt"]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private user account settings and PII isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ar"] },
+        "darkMode": { "type": "boolean" },
+        "notifMessages": { "type": "boolean" },
+        "notifLikes": { "type": "boolean" },
+        "notifFollows": { "type": "boolean" },
+        "notifCalls": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "preferredLanguage", "darkMode", "phoneVerified", "twoFactorEnabled", "notifMessages", "notifLikes", "notifFollows", "notifCalls", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed post or short video entry.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "authorFounder": { "type": "boolean" },
+        "authorColorHex": { "type": "string" },
+        "content": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "locationLabel": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["TEXT", "SHORT_VIDEO", "PHOTO_NOTE"] },
+        "mediaUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["authorId", "authorName", "authorUsername", "authorVerified", "authorFounder", "authorColorHex", "content", "hashtags", "mediaType", "visibility", "likesCount", "commentsCount", "viewsCount", "pinned", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment or nested reply on a post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "text": { "type": "string" },
+        "replyToCommentId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorUsername", "authorVerified", "text", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Single user reaction/like record for a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reaction": { "type": "string", "enum": ["LIKE", "LOVE", "FIRE", "CLAP"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "reaction", "createdAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "Bookmarked post reference for a user.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "previewText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["postId", "authorName", "previewText", "createdAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Following relationship owned by follower.",
+      "type": "object",
+      "properties": {
+        "targetUid": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["targetUid", "targetName", "targetUsername", "createdAt"]
+    },
+    "BlockEdge": {
+      "title": "BlockEdge",
+      "description": "Blocked user record private to blocker.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string" },
+        "blockedName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["blockedUid", "blockedName", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour story card.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "authorFounder": { "type": "boolean" },
+        "textContent": { "type": "string" },
+        "gradientIndex": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "CLOSE_FRIENDS"] },
+        "viewsCount": { "type": "integer" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["authorId", "authorName", "authorUsername", "authorVerified", "authorFounder", "textContent", "gradientIndex", "visibility", "viewsCount", "expiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Public or private broadcast channel.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "description": { "type": "string" },
+        "channelType": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "category": { "type": "string" },
+        "membersCount": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["ownerId", "name", "handle", "description", "channelType", "category", "membersCount", "verified", "createdAt", "updatedAt"]
+    },
+    "ChannelPost": {
+      "title": "ChannelPost",
+      "description": "Broadcast entry inside a channel.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["channelId", "authorId", "authorName", "text", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private direct or group messaging thread strictly isolated to memberUids.",
+      "type": "object",
+      "properties": {
+        "conversationType": { "type": "string", "enum": ["DIRECT", "GROUP"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "pinnedMessageText": { "type": "string" },
+        "disappearingEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["conversationType", "title", "memberUids", "adminUids", "createdBy", "lastMessageText", "lastMessageSenderId", "disappearingEnabled", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message with denormalized memberUids for flat-rule evaluation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "VOICE_NOTE", "ATTACHMENT", "SYSTEM"] },
+        "replyToText": { "type": "string" },
+        "reactionEmoji": { "type": "string" },
+        "edited": { "type": "boolean" },
+        "deletedForEveryone": { "type": "boolean" },
+        "pinned": { "type": "boolean" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["conversationId", "senderId", "senderName", "text", "messageType", "edited", "deletedForEveryone", "pinned", "memberUids", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification addressed to recipientUid.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "notifType": { "type": "string", "enum": ["LIKE", "COMMENT", "FOLLOW", "MESSAGE", "SYSTEM", "VERIFY", "CALL"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["recipientUid", "actorId", "actorName", "notifType", "title", "body", "read", "createdAt", "updatedAt"]
+    },
+    "ReportItem": {
+      "title": "ReportItem",
+      "description": "Moderation report filed by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["POST", "USER", "CHANNEL", "GROUP"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Request for a verified, creator, or business badge reviewed by owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "reason": { "type": "string" },
+        "requestedBadge": { "type": "string", "enum": ["VERIFIED", "CREATOR", "BUSINESS"] },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "username", "reason", "requestedBadge", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official bilingual announcement published by owner.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyAr": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["authorId", "titleEn", "titleAr", "bodyEn", "bodyAr", "active", "createdAt", "updatedAt"]
+    },
+    "AppRelease": {
+      "title": "AppRelease",
+      "description": "APK release metadata managed by owner.",
+      "type": "object",
+      "properties": {
+        "versionName": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "fileSizeLabel": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "releaseNotes": { "type": "string" },
+        "apkUrl": { "type": "string" },
+        "latest": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["versionName", "versionCode", "fileSizeLabel", "releaseDate", "releaseNotes", "apkUrl", "latest", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Global platform branding and maintenance configuration editable by owner.",
+      "type": "object",
+      "properties": {
+        "founderNameEn": { "type": "string" },
+        "founderNameAr": { "type": "string" },
+        "developerBrandEn": { "type": "string" },
+        "developerBrandAr": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["founderNameEn", "founderNameAr", "developerBrandEn", "developerBrandAr", "maintenanceMode", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin action audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "action": { "type": "string" },
+        "targetSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["actorUid", "action", "targetSummary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminRole" }, "description": "Admin role grants." },
+    "/public_profiles/{userId}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "Public social profiles without PII." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/PrivateUser" }, "description": "Private PII and user preferences." },
+    "/users/{userId}/saved_posts/{postId}": { "schema": { "$ref": "#/entities/SavedPost" }, "description": "User saved bookmarks." },
+    "/users/{userId}/following/{targetUid}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "User following list." },
+    "/users/{userId}/blocked/{blockedUid}": { "schema": { "$ref": "#/entities/BlockEdge" }, "description": "User block list." },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/Post" }, "description": "Social feed posts and short videos." },
+    "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Post comments." },
+    "/posts/{postId}/likes/{userId}": { "schema": { "$ref": "#/entities/PostLike" }, "description": "Post reactions/likes." },
+    "/stories/{storyId}": { "schema": { "$ref": "#/entities/Story" }, "description": "24-hour stories." },
+    "/channels/{channelId}": { "schema": { "$ref": "#/entities/Channel" }, "description": "Broadcast channels." },
+    "/channels/{channelId}/posts/{postId}": { "schema": { "$ref": "#/entities/ChannelPost" }, "description": "Channel posts." },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Private and group chats." },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Chat messages with denormalized memberUids." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "User notifications." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/ReportItem" }, "description": "Moderation reports." },
+    "/verification_requests/{requestId}": { "schema": { "$ref": "#/entities/VerificationRequest" }, "description": "Badge verification requests." },
+    "/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" }, "description": "Official platform announcements." },
+    "/app_releases/{releaseId}": { "schema": { "$ref": "#/entities/AppRelease" }, "description": "APK release metadata." },
+    "/platform_config/{configId}": { "schema": { "$ref": "#/entities/PlatformConfig" }, "description": "Global platform configuration." },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Admin audit trail." }
+  }
+}
